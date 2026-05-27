@@ -1,10 +1,12 @@
 package jp.co.metateam.library.model;
- 
-import java.time.LocalDateTime;
+
 import java.time.LocalDate;
+import java.time.LocalDateTime;
  
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
  
@@ -16,6 +18,7 @@ import jakarta.persistence.Table;
 public class RentalManage {
  
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false, unique = true)
     private Long id;
  
@@ -27,30 +30,34 @@ public class RentalManage {
  
     @Column(name = "expected_return_on")
     private LocalDate expectedReturnOn;
- 
-    @Column(name = "stockId", nullable = false)
+
+    @Column(name = "stock_id", nullable = false)
     private String stockId;
  
     @Column(name = "status", nullable = false)
     private Integer status;
- 
-    @Column(name = "rentaledAt")
+
+    @Column(name = "rentaled_at")
     private LocalDate rentaledAt;
- 
-    @Column(name = "returnedAt")
+
+    @Column(name = "returned_at")
     private LocalDate returnedAt;
- 
-    @Column(name = "canceledAt")
+
+    @Column(name = "canceled_at")
     private LocalDateTime canceledAt;
- 
-    @Column(name = "createdAt")
+
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
- 
-    @Column(name = "updatedAt")
+
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
- 
+
     /** Getters */
- 
+
+    public Long getId() {
+        return id;
+    }
+
     public String getEmployeeId() {
         return employeeId;
     }
@@ -81,27 +88,31 @@ public class RentalManage {
     public LocalDateTime getCanceledAt() {
         return canceledAt;
     }
- 
-    public LocalDateTime GetCreatedAt() {
+
+    public LocalDateTime getCreatedAt() {
         return createdAt;
     }
- 
-    public LocalDateTime GetUpdatedAt() {
+
+    public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
  
     /** Setters */
- 
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public void setEmployeeId(String employeeId) {
         this.employeeId = employeeId;
     }
- 
-    public void setExpectedRentalOn(LocalDate expected_rental_on) {
-        this.expectedRentalOn = expected_rental_on;
+
+    public void setExpectedRentalOn(LocalDate expectedRentalOn) {
+        this.expectedRentalOn = expectedRentalOn;
     }
- 
-    public void setExpectedReturnOn(LocalDate expected_return_on) {
-        this.expectedReturnOn = expected_return_on;
+
+    public void setExpectedReturnOn(LocalDate expectedReturnOn) {
+        this.expectedReturnOn = expectedReturnOn;
     }
  
     public void setStockId(String stockId) {
